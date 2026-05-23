@@ -2,14 +2,15 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import SectionHeader from '../components/shared/SectionHeader';
 
-import reception1 from '../assets/reception-1.jpg';
-import reception2 from '../assets/reception-2.jpg';
-import equipmentRed from '../assets/equipment-red.jpg';
-import weightPlates from '../assets/weight-plates.jpg';
-import airbikes from '../assets/airbikes.jpg';
-import benchPress from '../assets/bench-press.jpg';
-import gymFloor from '../assets/gym-floor.jpg';
+import reception1 from '../assets/images/reception-1.jpg';
+import reception2 from '../assets/images/reception-2.jpg';
+import equipmentRed from '../assets/images/equipment-red.jpg';
+import weightPlates from '../assets/images/weight-plates.jpg';
+import airbikes from '../assets/images/airbikes.jpg';
+import benchPress from '../assets/images/bench-press.jpg';
+import gymFloor from '../assets/images/gym-floor.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,23 +97,8 @@ const FacilityGallery = () => {
 
   return (
     <section ref={container} id="facility-gallery" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
-      {/* Section Header */}
       <div className="max-w-7xl mx-auto mb-12 sm:mb-16">
-        <div className="gallery-header text-center">
-          <p
-            className="text-tricore-red text-sm tracking-[0.3em] uppercase mb-3"
-            style={{ fontFamily: 'var(--font-inter)' }}
-          >
-            Our Space
-          </p>
-          <h2
-            className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase text-white"
-            style={{ fontFamily: 'var(--font-rajdhani)' }}
-          >
-            The <span className="text-tricore-red">Facility</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-transparent via-tricore-red to-transparent mx-auto mt-5 shadow-[0_0_20px_rgba(229,0,0,0.5)]" />
-        </div>
+        <SectionHeader eyebrow="Our Space" title="The" accent="Facility" />
       </div>
 
       {/* Gallery Grid */}

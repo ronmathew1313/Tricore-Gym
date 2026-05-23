@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState, useRef, useCallback, useEffect } from 'react';
-import transformImg from '../assets/transformation_1.jpeg';
+import SectionHeader from '../components/shared/SectionHeader';
+import transformImg from '../assets/images/transformation_1.jpeg';
 
 /* ── Before / After Slider ────────────────────────────── */
 
@@ -182,13 +183,7 @@ export default function Transformations() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight font-heading"
-          >
-            Real Transformations,{' '}
-            <span className="text-tricore-red">Clearly Shown</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-transparent via-tricore-red to-transparent mx-auto mt-4 shadow-[0_0_16px_rgba(229,0,0,0.5)]" />
+          <SectionHeader eyebrow="" title="Real Transformations," accent="Clearly Shown" />
           <p
             className="mt-4 text-metallic-silver text-base sm:text-lg max-w-xl mx-auto leading-relaxed"
             style={{ fontFamily: 'var(--font-rajdhani)', fontWeight: 500 }}

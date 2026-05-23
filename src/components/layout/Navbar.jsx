@@ -1,8 +1,10 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import logo from '../assets/logo.png';
-import logoWordmark from '../assets/logo_1.png';
+import useNavScroll from '../../hooks/useNavScroll';
+import useActiveSection from '../../hooks/useActiveSection';
+import logo from '../../assets/images/logo.png';
+import logoWordmark from '../../assets/images/logo_1.png';
 
 /* ── Nav data ─────────────────────────────────────────────── */
 const NAV_LINKS = [
@@ -17,86 +19,12 @@ const NAV_LINKS = [
 const CTA = { label: 'Join Now', href: '#pricing' };
 const SECTION_IDS = NAV_LINKS.map((l) => l.sectionId);
 
-/* ── Hooks ────────────────────────────────────────────────── */
-
-function useNavScroll() {
-  const prev = useRef(0);
-  const accum = useRef(0);
-  const [state, setState] = useState({
-    visible: true,
-    scrolled: false,
-    progress: 0,
-  });
-
-  useEffect(() => {
-    let raf = null;
-
-    const tick = () => {
-      const y = window.scrollY;
-      const delta = y - prev.current;
-
-      if (delta > 0) accum.current += delta;
-      else accum.current = 0;
-
-      setState({
-        visible: delta <= 0 || accum.current < 120 || y < 80,
-        scrolled: y > 30,
-        progress: Math.min(y / 500, 1),
-      });
-
-      prev.current = y;
-      raf = null;
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-
-    tick();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return state;
-}
-
-function useActiveSection() {
-  const [active, setActive] = useState(SECTION_IDS[0]);
-
-  useEffect(() => {
-    const map = new Map();
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => map.set(e.target.id, e.intersectionRatio));
-        let best = '';
-        let max = 0;
-        map.forEach((r, id) => {
-          if (r > max) { max = r; best = id; }
-        });
-        if (best && max > 0) setActive(best);
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },
-    );
-
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
-  }, []);
-
-  return active;
-}
-
 /* ── Component ────────────────────────────────────────────── */
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { visible, scrolled, progress } = useNavScroll();
-  const activeId = useActiveSection();
+  const activeId = useActiveSection(SECTION_IDS);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   const blurPx = 10 + progress * 8;

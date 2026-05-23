@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Clock, Users, Crown } from 'lucide-react';
+import SectionHeader from '../components/shared/SectionHeader';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -120,19 +121,7 @@ const PricingSection = () => {
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="animate-header text-center mb-10 sm:mb-14">
-          <p
-            className="text-tricore-red text-sm tracking-[0.3em] uppercase mb-3"
-            style={{ fontFamily: 'var(--font-inter)' }}
-          >
-            Invest in Yourself
-          </p>
-          <h2
-            className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase text-white"
-            style={{ fontFamily: 'var(--font-rajdhani)' }}
-          >
-            Membership <span className="text-tricore-red">Plans</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-transparent via-tricore-red to-transparent mx-auto mt-5 shadow-[0_0_20px_rgba(229,0,0,0.5)]" />
+          <SectionHeader eyebrow="Invest in Yourself" title="Membership" accent="Plans" />
         </div>
 
         {/* Gym Timings */}

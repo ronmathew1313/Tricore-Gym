@@ -1,10 +1,11 @@
 import './index.css'
-import Navbar from './components/Navbar'
-import HeroSection from './components/HeroSection'
-import FacilityGallery from './components/FacilityGallery'
-import PricingSection from './components/PricingSection'
-import Transformations from './pages/Transformations'
-import Contact from './pages/Contact'
+import Navbar from './components/layout/Navbar'
+import HeroSection from './sections/HeroSection'
+import FacilityGallery from './sections/FacilityGallery'
+import PricingSection from './sections/PricingSection'
+import Transformations from './sections/Transformations'
+import ContactSection from './sections/ContactSection'
+import Footer from './sections/Footer'
 
 function App() {
   return (
@@ -14,7 +15,8 @@ function App() {
       <FacilityGallery />
       <PricingSection />
       <Transformations />
-      <Contact />
+      <ContactSection />
+      <Footer />
     </main>
   )
 }

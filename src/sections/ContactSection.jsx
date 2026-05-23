@@ -1,19 +1,7 @@
 import { motion } from 'framer-motion';
+import FormInput from '../components/ui/FormInput';
 
-function Input({ label, name, type = 'text' }) {
-  return (
-    <label className="flex flex-col gap-2 text-sm text-metallic-silver">
-      <span className="uppercase tracking-wide" style={{ fontFamily: 'var(--font-rajdhani)' }}>{label}</span>
-      <input
-        name={name}
-        type={type}
-        className="rounded-lg bg-black/30 border border-white/8 px-3 py-2 placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition-shadow duration-200"
-      />
-    </label>
-  );
-}
-
-export default function Contact() {
+export default function ContactSection() {
   return (
     <section id="contact" className="py-20">
       <div className="max-w-6xl mx-auto px-4">
@@ -25,9 +13,9 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 bg-gradient-to-b from-black/30 to-black/20 p-6 rounded-2xl border border-white/6 backdrop-blur-md">
             <form className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Input label="Name" name="name" />
-              <Input label="Email" name="email" type="email" />
-              <Input label="Phone" name="phone" />
+              <FormInput label="Name" name="name" />
+              <FormInput label="Email" name="email" type="email" />
+              <FormInput label="Phone" name="phone" />
               <label className="flex flex-col gap-2 text-sm text-metallic-silver">
                 <span className="uppercase tracking-wide" style={{ fontFamily: 'var(--font-rajdhani)' }}>Fitness Goal</span>
                 <select className="rounded-lg bg-black/30 border border-white/8 px-3 py-2">
